@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "schema": "grade-sof/1",
+    "data_status": "synthetic_demo_only",
+    "license": "MIT",
+    "note": "Fabricated teaching data. No real participants, no patient records, no protected health information."
+  },
+  "review": {
+    "title": "Synthetic demonstration: structured perioperative pathway versus usual care",
+    "population": "Adults having elective major surgery (fabricated eligibility criteria)",
+    "intervention": "Structured perioperative care pathway",
+    "comparison": "Usual perioperative care"
+  },
+  "outcomes": [
+    {
+      "id": "MORTALITY_30D",
+      "name": "All-cause mortality within 30 days",
+      "design": "rct",
+      "measure": "OR",
+      "effect": 0.72,
+      "ci_low": 0.55,
+      "ci_high": 0.94,
+      "acr": 0.15,
+      "studies": 8,
+      "participants": 4200,
+      "downgrades": {
+        "risk_of_bias": 1,
+        "inconsistency": 0,
+        "indirectness": 0,
+        "imprecision": 0,
+        "publication_bias": 0
+      },
+      "upgrades": {
+        "large_effect": 0,
+        "dose_response": 0,
+        "plausible_confounding": 0
+      },
+      "reasons": {
+        "risk_of_bias": "allocation concealment was unclear in 3 of 8 trials"
+      },
+      "ois": {"p1": 0.15, "p2": 0.108}
+    },
+    {
+      "id": "READMISSION_30D",
+      "name": "Unplanned hospital readmission within 30 days",
+      "design": "rct",
+      "measure": "RR",
+      "effect": 0.88,
+      "ci_low": 0.70,
+      "ci_high": 1.10,
+      "acr": 0.22,
+      "studies": 6,
+      "participants": 3100,
+      "downgrades": {
+        "risk_of_bias": 0,
+        "inconsistency": 1,
+        "indirectness": 0,
+        "imprecision": 1,
+        "publication_bias": 0
+      },
+      "upgrades": {
+        "large_effect": 0,
+        "dose_response": 0,
+        "plausible_confounding": 0
+      },
+      "reasons": {
+        "inconsistency": "direction of effect differed in 2 of 6 trials (I-squared 58%)",
+        "imprecision": "the interval includes both a 30% relative reduction and a 10% relative increase"
+      },
+      "ois": {"p1": 0.22, "p2": 0.1936}
+    },
+    {
+      "id": "TIME_TO_INFECTION",
+      "name": "Time to first healthcare-associated infection",
+      "design": "rct",
+      "measure": "HR",
+      "effect": 0.78,
+      "ci_low": 0.62,
+      "ci_high": 0.98,
+      "acr": 0.14,
+      "studies": 5,
+      "participants": 2800,
+      "downgrades": {
+        "risk_of_bias": 0,
+        "inconsistency": 0,
+        "indirectness": 1,
+        "imprecision": 0,
+        "publication_bias": 0
+      },
+      "upgrades": {
+        "large_effect": 0,
+        "dose_response": 0,
+        "plausible_confounding": 0
+      },
+      "reasons": {
+        "indirectness": "trial populations excluded adults receiving immunosuppressive therapy"
+      }
+    },
+    {
+      "id": "QOL_12M",
+      "name": "Health-related quality of life at 12 months",
+      "design": "rct",
+      "measure": "MD",
+      "effect": 3.4,
+      "ci_low": 1.6,
+      "ci_high": 5.2,
+      "studies": 4,
+      "participants": 1600,
+      "baseline_mean": 62.0,
+      "baseline_sd": 12.0,
+      "unit": "points (0-100 scale)",
+      "direction": "higher_is_benefit",
+      "downgrades": {
+        "risk_of_bias": 1,
+        "inconsistency": 0,
+        "indirectness": 0,
+        "imprecision": 1,
+        "publication_bias": 0
+      },
+      "upgrades": {
+        "large_effect": 0,
+        "dose_response": 0,
+        "plausible_confounding": 0
+      },
+      "reasons": {
+        "risk_of_bias": "participants and outcome assessors were not blinded",
+        "imprecision": "the interval spans both a trivial and a clinically important difference"
+      }
+    },
+    {
+      "id": "SEVERE_COMPLICATION",
+      "name": "Severe postoperative complication (observational cohort)",
+      "design": "observational",
+      "measure": "OR",
+      "effect": 0.42,
+      "ci_low": 0.28,
+      "ci_high": 0.63,
+      "acr": 0.12,
+      "studies": 9,
+      "participants": 12500,
+      "downgrades": {
+        "risk_of_bias": 0,
+        "inconsistency": 0,
+        "indirectness": 0,
+        "imprecision": 0,
+        "publication_bias": 0
+      },
+      "upgrades": {
+        "large_effect": 1,
+        "dose_response": 1,
+        "plausible_confounding": 0
+      },
+      "reasons": {
+        "large_effect": "adjusted risk ratio approximately 0.45, below the 0.5 threshold",
+        "dose_response": "complication risk decreased across increasing pathway-adherence quartiles"
+      },
+      "ois": {"p1": 0.12, "p2": 0.054}
+    }
+  ]
+}

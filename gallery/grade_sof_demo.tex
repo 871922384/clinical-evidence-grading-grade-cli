@@ -1,0 +1,35 @@
+% Requires: \usepackage{booktabs,graphicx}
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Synthetic demonstration: structured perioperative pathway versus usual care}
+\label{tab:grade-sof}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{4.6cm}lrlllll@{}}
+\toprule
+\textbf{Outcome} & \textbf{N (studies)} & \textbf{Relative effect (95\% CI)} & \textbf{Control risk} & \textbf{Risk with intervention (95\% CI, per 1,000)} & \textbf{Absolute effect} & \textbf{NNTB / NNTH} & \textbf{Certainty} \\
+\midrule
+All-cause mortality within 30 days & \shortstack[l]{4,200\\8 studies} & \shortstack[l]{OR 0.72\\(0.55 to 0.94)} & 150 & \shortstack[l]{113\\(88 to 142)} & \shortstack[l]{-37\\(-62 to -8)} & \shortstack[l]{NNTB 27\\(95\% CI 16 to 130)} & Moderate $\oplus\oplus\oplus\bigcirc$\textsuperscript{1,2} \\
+Unplanned hospital readmission within 30 days & \shortstack[l]{3,100\\6 studies} & \shortstack[l]{RR 0.88\\(0.70 to 1.10)} & 220 & \shortstack[l]{194\\(154 to 242)} & \shortstack[l]{-26\\(-66 to 22)} & NNTB 15 to $\infty$ to NNTH 45 & Low $\oplus\oplus\bigcirc\bigcirc$\textsuperscript{3,4,5} \\
+Time to first healthcare-associated infection & \shortstack[l]{2,800\\5 studies} & \shortstack[l]{HR 0.78\\(0.62 to 0.98)} & 140 & \shortstack[l]{111\\(89 to 137)} & \shortstack[l]{-29\\(-51 to -3)} & \shortstack[l]{NNTB 34\\(95\% CI 20 to 385)} & Moderate $\oplus\oplus\oplus\bigcirc$\textsuperscript{6} \\
+Health-related quality of life at 12 months & \shortstack[l]{1,600\\4 studies} & \shortstack[l]{MD 3.40\\(1.60 to 5.20) points (0-100 scale)} & -- & -- & -- & -- & Low $\oplus\oplus\bigcirc\bigcirc$\textsuperscript{7,8} \\
+Severe postoperative complication (observational cohort) & \shortstack[l]{12,500\\9 studies} & \shortstack[l]{OR 0.42\\(0.28 to 0.63)} & 120 & \shortstack[l]{54\\(37 to 79)} & \shortstack[l]{-66\\(-83 to -41)} & \shortstack[l]{NNTB 15\\(95\% CI 12 to 24)} & High $\oplus\oplus\oplus\oplus$\textsuperscript{9,10,11} \\
+\bottomrule
+\end{tabular}}
+\begin{flushleft}
+\footnotesize
+\textsuperscript{1} Risk of bias (serious): allocation concealment was unclear in 3 of 8 trials\\
+\textsuperscript{2} OIS check (80\% power, two-sided alpha 0.05): 1,992 participants required, 4,200 available - OIS reached.\\
+\textsuperscript{3} Inconsistency (serious): direction of effect differed in 2 of 6 trials (I-squared 58\%)\\
+\textsuperscript{4} Imprecision (serious): the interval includes both a 30\% relative reduction and a 10\% relative increase\\
+\textsuperscript{5} OIS check (80\% power, two-sided alpha 0.05): 7,382 participants required, 3,100 available - OIS not reached.\\
+\textsuperscript{6} Indirectness (serious): trial populations excluded adults receiving immunosuppressive therapy\\
+\textsuperscript{7} Risk of bias (serious): participants and outcome assessors were not blinded\\
+\textsuperscript{8} Imprecision (serious): the interval spans both a trivial and a clinically important difference\\
+\textsuperscript{9} Large effect (+1): adjusted risk ratio approximately 0.45, below the 0.5 threshold\\
+\textsuperscript{10} Dose-response gradient (+1): complication risk decreased across increasing pathway-adherence quartiles\\
+\textsuperscript{11} OIS check (80\% power, two-sided alpha 0.05): 565 participants required, 12,500 available - OIS reached.\\
+\end{flushleft}
+\par\footnotesize\textit{Synthetic demonstration data only; no patient records.}
+\end{table}

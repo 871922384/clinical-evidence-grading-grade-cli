@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Gallery determinism
+        run: |
+          mkdir -p /tmp/gallery-check
+          grade-sof sof data/grade_sof_demo.json --format md    -o /tmp/gallery-check/grade_sof_demo.md
+          grade-sof sof data/grade_sof_demo.json --format latex -o /tmp/gallery-check/grade_sof_demo.tex
+          grade-sof sof data/grade_sof_demo.json --format html  -o /tmp/gallery-check/grade_sof_demo.html
+          grade-sof sof data/grade_sof_demo.json --format svg   -o /tmp/gallery-check/grade_sof_demo.svg
+          for f in grade_sof_demo.md grade_sof_demo.tex grade_sof_demo.html grade_sof_demo.svg; do
+            cmp "gallery/$f" "/tmp/gallery-check/$f"
+          done
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("gallery/grade_sof_demo.svg").getroot()
+          assert root.tag.endswith("svg"), root.tag
+          print("gallery artifacts are byte-identical and the SVG is well-formed")
+          PY
+      - name: CLI smoke tests
+        run: |
+          grade-sof --version
+          grade-sof risk --measure or --effect 0.72 --ci-low 0.55 --ci-high 0.94 --acr 0.15
+          grade-sof risk --measure rr --effect 0.88 --ci-low 0.70 --ci-high 1.10 --acr 0.22 --format json > /tmp/risk.json
+          python -c "import json; d=json.load(open('/tmp/risk.json')); assert 'NNTB 15' in d['nnt']['text']"
+          grade-sof ois --p1 0.22 --p2 0.1936 --format json > /tmp/ois.json
+          python -c "import json; d=json.load(open('/tmp/ois.json')); assert d['total_ceiling']==7382"
+          grade-sof sof data/grade_sof_demo.csv --format csv > /tmp/sof.csv
+          python -c "import csv; rows=list(csv.DictReader(open('/tmp/sof.csv'))); assert len(rows)==5"
+
+  r-check:
+    name: R 4.6.1 formula cross-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.6.1"
+          use-public-rspm: true
+      - name: Run base-R cross-check
+        run: |
+          Rscript examples/r_grade_cross_check.R > /tmp/r-out.txt
+          cat /tmp/r-out.txt
+          test "$(grep -c '^OUTCOME|' /tmp/r-out.txt)" -eq 4
+          test "$(grep -c '^GRADE|' /tmp/r-out.txt)" -eq 5
+          test "$(grep -c '^OIS|' /tmp/r-out.txt)" -eq 3
+          grep '^R_VERSION|4\.6' /tmp/r-out.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cross-check against Python
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+          python -m unittest tests.test_grade_sof.TestRCrossCheck -v
+
+  build:
+    name: Wheel build and install check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel
+      - name: Install wheel in a clean virtual environment
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install dist/*.whl
+          /tmp/venv/bin/grade-sof --version
+          /tmp/venv/bin/grade-sof sof data/grade_sof_demo.json --format json | head -5
+          /tmp/venv/bin/python -c "import grade_sof; assert grade_sof.__version__ == '1.0.0'"
+      - name: Upload wheel artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheel
+          path: dist/*.whl

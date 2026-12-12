@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "clinical-evidence-grading-grade-cli"
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+abstract: >-
+  Zero-dependency Python library and command-line tool for GRADE certainty
+  rating and Summary of Findings (SoF) tables. Converts pooled OR, RR and HR
+  into absolute risk per 1,000 at an assumed control risk, computes Altman
+  (1998) NNTB/NNTH intervals, rates five downgrade and three upgrade domains
+  with numbered footnotes, checks the Optimal Information Size, and exports
+  Markdown, LaTeX booktabs, Word-ready HTML, CSV, JSON and a deterministic
+  SVG evidence card. All bundled data are synthetic teaching examples.
+authors:
+  - name: "JiYan Research (极科研)"
+    website: "https://jikeyan.cn/"
+repository-code: "https://github.com/871922384/clinical-evidence-grading-grade-cli"
+url: "https://github.com/871922384/clinical-evidence-grading-grade-cli"
+keywords:
+  - GRADE
+  - certainty of evidence
+  - summary of findings
+  - systematic review
+  - meta-analysis
+  - absolute risk
+  - number needed to treat
+  - optimal information size
+  - evidence-based medicine
+  - open science

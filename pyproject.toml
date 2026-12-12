@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-evidence-grading-grade-cli"
+version = "1.0.0"
+description = "Zero-dependency Python library and CLI for GRADE certainty rating and Summary of Findings (SoF) tables: OR/RR/HR to absolute risk per 1,000, Altman NNTB/NNTH, OIS, 5 downgrade + 3 upgrade domains, exporting Markdown, LaTeX booktabs, Word HTML, CSV, JSON and SVG."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "JiYan Research (极科研)" }]
+keywords = [
+  "grade",
+  "summary-of-findings",
+  "evidence-certainty",
+  "systematic-review",
+  "meta-analysis",
+  "number-needed-to-treat",
+  "absolute-risk",
+  "clinical-research",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Healthcare Industry",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+grade-sof = "grade_sof.cli:main"
+
+[project.urls]
+Homepage = "https://global.jikeyan.cn/en/"
+Repository = "https://github.com/871922384/clinical-evidence-grading-grade-cli"
+Issues = "https://github.com/871922384/clinical-evidence-grading-grade-cli/issues"
+Documentation = "https://jikeyan.cn/en/stats/grade-evidence-certainty/"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+grade_sof = ["py.typed"]
